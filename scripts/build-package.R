@@ -79,11 +79,11 @@ for (endpoint in names(api_docs$paths)) {
   if (endpoint == "/lines/providers") {
     description <- "Returns available betting data providers"
   } else {
-    description <- path$get$description
+    description <- stringr::str_squish(path$get$description)
   }
   parameters <- path$get$parameters
 
-  parameter_descs <- purrr::map(parameters, \(x) x$description) |> unlist()
+  parameter_descs <- purrr::map_chr(parameters, "description", .default = "")
   parameter_names <- purrr::map(parameters, \(x) x$name) |> unlist()
   parameter_req <- purrr::map(parameters, \(x) x$required) |> unlist()
 
@@ -92,7 +92,7 @@ for (endpoint in names(api_docs$paths)) {
     parameters_formatted <- paste(
       "#' @param",
       parameter_names_snake,
-      parameter_descs
+      stringr::str_squish(parameter_descs)
     )
   } else {
     parameters_formatted <- ""
@@ -113,35 +113,21 @@ for (endpoint in names(api_docs$paths)) {
   check_args <- purrr::map(parameters, gen_check_string) |> unlist()
 
   # format a request to the cbbd API
-  if (grepl("\\{.*\\}", endpoint)) {
-    url_param <- parameter_names_snake[stringr::str_detect(
-      endpoint,
-      paste0("\\{", parameter_names, "\\}")
-    )]
-    parameter_names <- parameter_names[which(
-      parameter_names_snake != url_param
-    )]
-    parameter_names_snake <- parameter_names_snake[which(
-      parameter_names_snake != url_param
-    )]
+  route <- sub("^/", "", endpoint)
+  path_params <- stringr::str_match_all(route, "\\{([^}]+)\\}")[[1]][, 2]
+  if (length(path_params)) {
     endpoint_format <- paste0(
-      "paste0('",
-      sub(
-        "\\{.*\\}",
-        paste0(
-          "', ",
-          url_param,
-          ")"
-        ),
-        sub(
-          "/",
-          "",
-          endpoint
-        )
-      )
+      "sprintf('",
+      gsub("\\{[^}]+\\}", "%s", route),
+      "', ",
+      paste(snakecase::to_snake_case(path_params), collapse = ", "),
+      ")"
     )
+    query <- !parameter_names %in% path_params
+    parameter_names <- parameter_names[query]
+    parameter_names_snake <- parameter_names_snake[query]
   } else {
-    endpoint_format <- paste0("'", sub("/", "", endpoint), "'")
+    endpoint_format <- paste0("'", route, "'")
   }
   api_request <- paste0(
     "query_cbbd(",
