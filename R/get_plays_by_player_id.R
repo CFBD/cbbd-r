@@ -14,5 +14,5 @@ get_plays_by_player_id <- function(player_id, season, shooting_plays_only = NULL
   stopifnot(!is.na(as.integer(season)))
   if (!is.null(shooting_plays_only)) stopifnot(!is.na(as.logical(shooting_plays_only)))
   # perform api call
-  query_cbbd(paste0("plays/player/", player_id), list("season" = season, "shootingPlaysOnly" = shooting_plays_only))
+  query_cbbd(sprintf("plays/player/%s", player_id), list("season" = season, "shootingPlaysOnly" = shooting_plays_only))
 }

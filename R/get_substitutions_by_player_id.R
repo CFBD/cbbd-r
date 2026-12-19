@@ -12,5 +12,5 @@ get_substitutions_by_player_id <- function(player_id, season) {
   stopifnot(!is.na(as.integer(player_id)))
   stopifnot(!is.na(as.integer(season)))
   # perform api call
-  query_cbbd(paste0("substitutions/player/", player_id), list("season" = season))
+  query_cbbd(sprintf("substitutions/player/%s", player_id), list("season" = season))
 }
