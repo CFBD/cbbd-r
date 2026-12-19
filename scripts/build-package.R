@@ -83,16 +83,21 @@ for (endpoint in names(api_docs$paths)) {
   }
   parameters <- path$get$parameters
 
-  parameter_descs <- purrr::map_chr(parameters, "description", .default = "")
   parameter_names <- purrr::map(parameters, \(x) x$name) |> unlist()
   parameter_req <- purrr::map(parameters, \(x) x$required) |> unlist()
 
   if (length(parameter_names)) {
     parameter_names_snake <- snakecase::to_snake_case(parameter_names)
+    parameter_descs <- purrr::map_chr(parameters, "description", .default = "") |>
+      stringr::str_squish()
     parameters_formatted <- paste(
       "#' @param",
       parameter_names_snake,
-      stringr::str_squish(parameter_descs)
+      ifelse(
+        nzchar(parameter_descs),
+        parameter_descs,
+        ifelse(parameter_req, "Required.", "Optional.")
+      )
     )
   } else {
     parameters_formatted <- ""
