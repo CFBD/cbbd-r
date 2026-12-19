@@ -2,7 +2,7 @@
 #'
 #' @description Returns full team directory and metadata for the specified season.
 #'
-#' @param season
+#' @param season Required.
 #'
 #' @export
 #'

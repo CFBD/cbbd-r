@@ -6,6 +6,9 @@
 \usage{
 get_directory(season)
 }
+\arguments{
+\item{season}{Required.}
+}
 \description{
 Returns full team directory and metadata for the specified season.
 }
