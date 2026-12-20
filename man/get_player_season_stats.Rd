@@ -5,16 +5,17 @@
 \title{get_player_season_stats}
 \usage{
 get_player_season_stats(
-  season,
+  season = NULL,
   season_type = NULL,
   team = NULL,
   conference = NULL,
   start_date_range = NULL,
-  end_date_range = NULL
+  end_date_range = NULL,
+  athlete_id = NULL
 )
 }
 \arguments{
-\item{season}{The season to return.}
+\item{season}{Filters results to the specified season. Omit for the player's full career.}
 
 \item{season_type}{Filters results to the specified season type.}
 
@@ -25,7 +26,9 @@ get_player_season_stats(
 \item{start_date_range}{Includes games starting at or after this ISO 8601 timestamp.}
 
 \item{end_date_range}{Includes games starting at or before this ISO 8601 timestamp.}
+
+\item{athlete_id}{Filters results to the specified athlete ID.}
 }
 \description{
-Returns player statistics for a season.
+Returns player statistics by team and season. Provide a season or athlete ID.
 }

@@ -11,7 +11,8 @@ get_game_players(
   conference = NULL,
   season = NULL,
   season_type = NULL,
-  tournament = NULL
+  tournament = NULL,
+  athlete_id = NULL
 )
 }
 \arguments{
@@ -28,6 +29,8 @@ get_game_players(
 \item{season_type}{Filters results to the specified season type.}
 
 \item{tournament}{Filters results to the specified tournament, such as NCAA or NIT.}
+
+\item{athlete_id}{Filters results to the specified athlete ID.}
 }
 \description{
 Returns player box scores and advanced metrics for up to 1,000 games that match the filters, ordered by start date.

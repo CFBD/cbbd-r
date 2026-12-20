@@ -9,10 +9,11 @@
 #' @param season Filters results to the specified season.
 #' @param season_type Filters results to the specified season type.
 #' @param tournament Filters results to the specified tournament, such as NCAA or NIT.
+#' @param athlete_id Filters results to the specified athlete ID.
 #'
 #' @export
 #'
-get_game_players <- function(start_date_range = NULL, end_date_range = NULL, team = NULL, conference = NULL, season = NULL, season_type = NULL, tournament = NULL) {
+get_game_players <- function(start_date_range = NULL, end_date_range = NULL, team = NULL, conference = NULL, season = NULL, season_type = NULL, tournament = NULL, athlete_id = NULL) {
   # ensure arguments are passed in correctly
   if (!is.null(start_date_range)) stopifnot(is_iso_8601(start_date_range))
   if (!is.null(end_date_range)) stopifnot(is_iso_8601(end_date_range))
@@ -21,6 +22,7 @@ get_game_players <- function(start_date_range = NULL, end_date_range = NULL, tea
   if (!is.null(season)) stopifnot(!is.na(as.numeric(season)))
   if (!is.null(season_type)) stopifnot(season_type %in% c("postseason", "preseason", "regular") & is.character(season_type))
   if (!is.null(tournament)) stopifnot(is.character(tournament))
+  if (!is.null(athlete_id)) stopifnot(!is.na(as.integer(athlete_id)))
   # perform api call
-  query_cbbd("games/players", list("startDateRange" = start_date_range, "endDateRange" = end_date_range, "team" = team, "conference" = conference, "season" = season, "seasonType" = season_type, "tournament" = tournament))
+  query_cbbd("games/players", list("startDateRange" = start_date_range, "endDateRange" = end_date_range, "team" = team, "conference" = conference, "season" = season, "seasonType" = season_type, "tournament" = tournament, "athleteId" = athlete_id))
 }

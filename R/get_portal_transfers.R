@@ -1,8 +1,8 @@
 #' get_portal_transfers
 #'
-#' @description Returns historical transfer portal activity.
+#' @description Returns historical transfer portal activity. Destination filters include teams inferred from rosters.
 #'
-#' @param year Filters results to the specified transfer season.
+#' @param year Filters results to the specified portal cycle.
 #' @param source_team Filters results to the specified source team.
 #' @param destination_team Filters results to the specified destination team.
 #' @param source_conference Filters results to the specified source conference abbreviation.

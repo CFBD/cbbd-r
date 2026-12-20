@@ -14,7 +14,7 @@ get_portal_transfers(
 )
 }
 \arguments{
-\item{year}{Filters results to the specified transfer season.}
+\item{year}{Filters results to the specified portal cycle.}
 
 \item{source_team}{Filters results to the specified source team.}
 
@@ -27,5 +27,5 @@ get_portal_transfers(
 \item{position}{Filters results to the specified player position.}
 }
 \description{
-Returns historical transfer portal activity.
+Returns historical transfer portal activity. Destination filters include teams inferred from rosters.
 }
