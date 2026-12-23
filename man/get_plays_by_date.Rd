@@ -7,12 +7,12 @@
 get_plays_by_date(date, shooting_plays_only = NULL, utc_offset = NULL)
 }
 \arguments{
-\item{date}{The date to return in ISO 8601 format (YYYY-MM-DD).}
+\item{date}{The date to return (YYYY-MM-DD).}
 
 \item{shooting_plays_only}{When true, returns only shooting plays.}
 
-\item{utc_offset}{Shifts the date range by this number of hours from UTC.}
+\item{utc_offset}{Hours to add to midnight UTC. Defaults to 0.}
 }
 \description{
-Returns all recorded plays for a UTC date.
+Returns all recorded plays for games starting on a UTC date.
 }
